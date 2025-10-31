@@ -1,0 +1,482 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Courier New', monospace;
+    color: #fff;
+    position: relative;
+}
+
+/* Efeito de névoa */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* Partículas flutuantes */
+.particle {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: #8b00ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #8b00ff;
+    animation: float 15s infinite;
+    z-index: 2;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) translateX(0) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px) scale(1);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Título principal com glitch */
+.title {
+    text-align: center;
+    font-size: 5rem;
+    font-weight: bold;
+    margin: 60px 0 20px;
+    position: relative;
+    text-shadow: 0 0 20px #ff00ff, 0 0 40px #8b00ff;
+    animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+    0%, 90%, 100% {
+        transform: translate(0);
+    }
+    92% {
+        transform: translate(-2px, 2px);
+    }
+    94% {
+        transform: translate(2px, -2px);
+    }
+    96% {
+        transform: translate(-2px, -2px);
+    }
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #a855f7;
+    margin-bottom: 60px;
+    animation: flicker 2s infinite;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Cards fantasmagóricos */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.card {
+    background: rgba(20, 20, 40, 0.8);
+    border: 2px solid #8b00ff;
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(138, 43, 226, 0.3), transparent);
+    transform: rotate(45deg);
+    transition: 0.5s;
+}
+
+.card:hover::before {
+    left: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(138, 43, 226, 0.6);
+    border-color: #ff00ff;
+}
+
+.card-icon {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: float-icon 3s ease-in-out infinite;
+}
+
+@keyframes float-icon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.card-title {
+    font-size: 1.8rem;
+    color: #ff00ff;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.card-text {
+    font-size: 1rem;
+    color: #ddd;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Portal pulsante */
+.portal {
+    width: 300px;
+    height: 300px;
+    margin: 60px auto;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portal-ring {
+    position: absolute;
+    border: 3px solid;
+    border-radius: 50%;
+    animation: rotate 3s linear infinite;
+}
+
+.portal-ring:nth-child(1) {
+    width: 100%;
+    height: 100%;
+    border-color: #8b00ff;
+    animation-duration: 3s;
+}
+
+.portal-ring:nth-child(2) {
+    width: 80%;
+    height: 80%;
+    border-color: #ff00ff;
+    animation-duration: 2s;
+    animation-direction: reverse;
+}
+
+.portal-ring:nth-child(3) {
+    width: 60%;
+    height: 60%;
+    border-color: #a855f7;
+    animation-duration: 4s;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.portal-center {
+    width: 40%;
+    height: 40%;
+    background: radial-gradient(circle, #ff00ff 0%, #8b00ff 50%, transparent 100%);
+    border-radius: 50%;
+    animation: pulse-portal 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes pulse-portal {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Botão assustador */
+.scary-button {
+    display: block;
+    margin: 40px auto;
+    padding: 20px 50px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(45deg, #8b00ff, #ff00ff);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+    text-decoration: none;
+    text-align: center;
+    width: fit-content;
+}
+
+.scary-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.scary-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.scary-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 50px rgba(255, 0, 255, 0.8);
+}
+
+.scary-button span {
+    position: relative;
+    z-index: 1;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #a855f7;
+    font-size: 0.9rem;
+    margin-top: 60px;
+}
+
+/* Olhos no canto */
+.eyes {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+}
+
+.eye {
+    width: 60px;
+    height: 60px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: relative;
+    border: 3px solid #8b00ff;
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+}
+
+.pupil {
+    width: 20px;
+    height: 20px;
+    background: #ff00ff;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px #ff00ff;
+    animation: eye-move 4s ease-in-out infinite;
+}
+
+@keyframes eye-move {
+    0%, 100% {
+        transform: translate(-50%, -50%);
+    }
+    25% {
+        transform: translate(-35%, -45%);
+    }
+    50% {
+        transform: translate(-65%, -50%);
+    }
+    75% {
+        transform: translate(-50%, -60%);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .title {
+        font-size: 3rem;
+    }
+    
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .portal {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .eyes {
+        top: 10px;
+        right: 10px;
+        gap: 10px;
+    }
+    
+    .eye {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .pupil {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+/* Criaturas aparecendo e sumindo */
+.creature {
+    position: fixed;
+    font-size: 3rem;
+    z-index: 5;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(138, 43, 226, 0.8));
+}
+
+.spider {
+    animation: spider-appear 8s ease-in-out infinite;
+}
+
+.monster {
+    animation: monster-appear 10s ease-in-out infinite;
+}
+
+.ghost {
+    animation: ghost-float 12s ease-in-out infinite;
+}
+
+@keyframes spider-appear {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    15% {
+        transform: scale(1.1) rotate(10deg);
+    }
+    20% {
+        transform: scale(1) rotate(-10deg);
+    }
+    25% {
+        transform: scale(1.05) rotate(5deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+    60% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+@keyframes monster-appear {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) translateY(50px);
+    }
+    15% {
+        opacity: 1;
+        transform: scale(1.2) translateY(0);
+    }
+    20% {
+        transform: scale(0.9) translateY(-5px);
+    }
+    25% {
+        transform: scale(1) translateY(0);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    85% {
+        opacity: 0;
+        transform: scale(0) translateY(-50px);
+    }
+}
+
+@keyframes ghost-float {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+    10% {
+        opacity: 0.8;
+        transform: translateY(-20px) scale(1);
+    }
+    25% {
+        transform: translateY(-30px) scale(1.1);
+    }
+    40% {
+        transform: translateY(-20px) scale(1);
+    }
+    55% {
+        transform: translateY(-25px) scale(1.05);
+    }
+    70% {
+        opacity: 0.8;
+        transform: translateY(-20px) scale(1);
+    }
+    85% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0);
+    }
+}
